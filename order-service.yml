@@ -1,0 +1,24 @@
+server:
+  port: 9004
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:1003/order
+    username: order
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        default_schema: order_schema
+
+# Order service specific configurations
+order:
+  service:
+    payment-timeout: 300000  # 5 minutes
+    auto-cancel-unpaid: true
+    notification:
+      enabled: true
+      email-template: order-confirmation

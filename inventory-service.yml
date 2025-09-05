@@ -1,0 +1,23 @@
+server:
+  port: 9005
+
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://localhost:1001/inventory
+    username: inventory
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        default_schema: inventory_schema
+
+# Inventory service specific configurations
+inventory:
+  service:
+    low-stock-threshold: 10
+    reorder-point: 20
+    auto-reorder: false
+    stock-check-interval: 3600000  # 1 hour

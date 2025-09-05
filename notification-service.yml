@@ -1,0 +1,26 @@
+server:
+  port: 9006
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:postgresql://localhost:1002/notification
+    username: notification
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        default_schema: notification_schema
+
+# Notification service specific configurations
+notification:
+  service:
+    email:
+      enabled: true
+      smtp-host: localhost
+      smtp-port: 587
+    sms:
+      enabled: false
+      provider: twilio

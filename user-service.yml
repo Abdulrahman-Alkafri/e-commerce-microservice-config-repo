@@ -1,0 +1,24 @@
+server:
+  port: 9002
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:1005/user
+    username: user
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        default_schema: user_schema
+
+# User service specific configurations
+user:
+  service:
+    default-role: USER
+    password-encoder: bcrypt
+    jwt:
+      secret: ${JWT_SECRET:userservicesecret}
+      expiration: 86400000  # 24 hours
